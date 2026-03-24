@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🤍</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Arial';
+    background:linear-gradient(135deg,#ffd6e0,#fff1f5);
+    overflow:hidden;
+    text-align:center;
+}
+
+/* PAGE */
+.page{display:none;padding:40px;}
+.active{display:block;}
+
+/* OPENING CARD */
+.open-card{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    max-width:400px;
+    margin:20vh auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    100%{transform:scale(1);}
+}
+
+/* TITLE */
+.big{
+    font-size:28px;
+    color:#ff4d6d;
+}
+
+/* BUTTON */
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:15px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    margin-top:15px;
+    transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+
+/* HEART FLOAT */
+.float{
+    position:fixed;
+    animation:floatUp 6s linear forwards;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    border:3px dashed #ff9ab3;
+    max-width:500px;
+    margin:auto;
+    position:relative;
+}
+.card::before{
+    content:"🎀";
+    position:absolute;
+    top:-15px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* GLOW TEXT */
+.glow{
+    animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 5px pink;}
+    to{text-shadow:0 0 20px red;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening" class="page active">
+<div class="open-card">
+<h2 id="openingText" class="big"></h2>
+<button onclick="next()">Tap 💓</button>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+<h1>🎂 Pilih mau liat yang mana dulu 😆</h1>
+
+<button onclick="openPage('msg')">💌 Message</button>
+<button onclick="openPage('memory')">📸 Memory</button>
+<button onclick="openPage('reason')">🤍 Reasons</button>
+<button onclick="openPage('secret')">🎁 Surprise</button>
+</div>
+
+<!-- MESSAGE -->
+<div id="msg" class="page">
+<div class="card">
+<h1 class="glow">💖 Happy 20th Vendri 💖</h1>
+<p id="typing"></p>
+<button onclick="openPage('home')">Back</button>
+</div>
+</div>
+
+<!-- MEMORY -->
+<div id="memory" class="page">
+<div class="card">
+<h1>📸 Kenangan</h1>
+<p> Miss You Sayang ✨</p>
+
+<video width="250" controls style="border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+  <source src="video1.mp4" type="video/mp4">
+</video>
+
+<br><br>
+<button onclick="openPage('home')">Back</button>
+</div>
+</div>
+
+<!-- REASON -->
+<div id="reason" class="page">
+<div class="card">
+<h1>🤍 Kenapa Aku Sayang Kamu</h1>
+<p id="reasonText">Kenapa yaa? 😆</p>
+<button onclick="nextReason()">Klik Lagi</button>
+<button onclick="openPage('home')">Back</button>
+</div>
+</div>
+
+<!-- SECRET -->
+<div id="secret" class="page">
+<div class="card">
+<h1>🎁 TAP INI 😳</h1>
+<button onclick="boom()">OPEN 💥</button>
+<button onclick="openPage('home')">Back</button>
+</div>
+</div>
+
+<script>
+
+/* SOUND */
+function tap(){
+ new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3").play();
+}
+
+/* OPENING STORY */
+const lines=[
+"Hallo Sayanggg 🤍",
+"Aku mau liatin sesuatu ke kamuu",
+"Tapi maaf yaa kalo jeleekk 😆",
+"Tapi ini spesiall aku bikin sendirii looo 😋",
+"Siap yaaa 😁",
+"🎂 HAPPY BIRTHDAY VENDRI SAYANG 🎂"
+];
+
+let i=0;
+
+function next(){
+ tap();
+ i++;
+
+ if(i<lines.length){
+  document.getElementById("openingText").innerText=lines[i];
+ }else{
+  boom();
+  setTimeout(()=>openPage('home'),1200);
+ }
+}
+
+document.getElementById("openingText").innerText=lines[0];
+
+/* PAGE */
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+/* TYPING */
+const text="Selamat ulang tahun yaa Vendrii 🤍 Semoga kamu bahagia selalu, panjang umur, sehat selalu, dipermudah semua urusan kamu, selalu sayang orang tua dan adek, semoga jadi vendri yang lebih baik dari yang sebelumnya, semoga rezekinya lancarr, sayang ma tara dan bareng ma tara teruss, semoga nda ngeselin teruss, baik terus ma tara ndaboleh jahat, dan semangat terus yaaa. I’m always here to support you 🤍";
+let t=0;
+function typing(){
+ if(t<text.length){
+  document.getElementById("typing").innerHTML+=text.charAt(t);
+  t++;
+  setTimeout(typing,35);
+ }
+}
+typing();
+
+/* REASON */
+const reasons=["Kamu lucu","Kamu ganteng","Kamu perhatian","Kamu nda pernah marah dan pemaaf 🤍"];
+let r=0;
+function nextReason(){
+ document.getElementById("reasonText").innerText=reasons[r];
+ r=(r+1)%reasons.length;
+}
+
+/* HEART BOOM */
+function boom(){
+ for(let i=0;i<50;i++){
+   let h=document.createElement("div");
+   h.innerHTML=["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+   h.style.position="fixed";
+   h.style.left="50%";
+   h.style.top="50%";
+
+   let angle=Math.random()*2*Math.PI;
+   let dist=150+Math.random()*300;
+
+   let x=Math.cos(angle)*dist;
+   let y=Math.sin(angle)*dist;
+
+   h.style.transition="1s";
+   document.body.appendChild(h);
+
+   setTimeout(()=>{
+     h.style.transform=`translate(${x}px,${y}px) scale(1.5)`;
+     h.style.opacity=0;
+   },10);
+
+   setTimeout(()=>h.remove(),1000);
+ }
+}
+
+/* FLOAT DECOR */
+setInterval(()=>{
+ let el=document.createElement("div");
+ el.className="float";
+ el.innerHTML="💖";
+ el.style.left=Math.random()*100+"vw";
+ el.style.fontSize="20px";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
